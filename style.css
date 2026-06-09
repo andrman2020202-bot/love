@@ -1,0 +1,200 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    overflow:hidden;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Poppins',sans-serif;
+    background:#0f051d;
+}
+
+/* Анимированный фон */
+
+.background{
+    position:fixed;
+    inset:0;
+
+    background:
+    radial-gradient(circle at top left,#ff4da6 0%,transparent 30%),
+    radial-gradient(circle at bottom right,#8a2be2 0%,transparent 30%),
+    radial-gradient(circle at center,#ff1493 0%,transparent 25%),
+    #0f051d;
+
+    animation:bgMove 10s infinite alternate ease-in-out;
+}
+
+@keyframes bgMove{
+    100%{
+        filter:hue-rotate(25deg);
+        transform:scale(1.1);
+    }
+}
+
+/* Сердечки */
+
+.hearts span{
+    position:absolute;
+    bottom:-100px;
+    font-size:40px;
+    animation:float linear infinite;
+    opacity:0.7;
+}
+
+.hearts span:nth-child(1){left:5%; animation-duration:9s;}
+.hearts span:nth-child(2){left:20%; animation-duration:12s;}
+.hearts span:nth-child(3){left:35%; animation-duration:8s;}
+.hearts span:nth-child(4){left:60%; animation-duration:10s;}
+.hearts span:nth-child(5){left:80%; animation-duration:13s;}
+.hearts span:nth-child(6){left:92%; animation-duration:9s;}
+
+@keyframes float{
+    to{
+        transform:translateY(-120vh) rotate(360deg);
+    }
+}
+
+/* Карточка */
+
+.card{
+    position:relative;
+    z-index:5;
+
+    width:650px;
+    padding:60px;
+
+    border-radius:35px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,255,255,.2);
+
+    box-shadow:
+    0 0 40px rgba(255,20,147,.3),
+    0 0 100px rgba(138,43,226,.2);
+
+    text-align:center;
+
+    animation:cardAppear 1s ease;
+}
+
+@keyframes cardAppear{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+h1{
+    font-family:'Great Vibes',cursive;
+    font-size:80px;
+    color:#fff;
+
+    text-shadow:
+    0 0 20px hotpink,
+    0 0 40px deeppink;
+}
+
+h2{
+    margin-top:10px;
+    margin-bottom:45px;
+
+    color:#ffeaf5;
+    font-size:34px;
+    font-weight:600;
+}
+
+/* Кнопки */
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+}
+
+button{
+    border:none;
+    cursor:pointer;
+    border-radius:25px;
+    padding:18px 50px;
+    font-size:24px;
+    font-weight:700;
+    transition:.25s;
+}
+
+/* ДА */
+
+#yesBtn{
+    background:linear-gradient(45deg,#ff1493,#ff5db1);
+    color:white;
+
+    box-shadow:
+    0 0 20px rgba(255,20,147,.5);
+}
+
+#yesBtn:hover{
+    transform:scale(1.12);
+    box-shadow:
+    0 0 50px hotpink;
+}
+
+/* НЕТ */
+
+#noBtn{
+    background:
+    linear-gradient(45deg,#2e2e2e,#111);
+
+    color:white;
+
+    position:fixed;
+
+    z-index:9999;
+
+    white-space:nowrap;
+
+    transform:translateZ(0);
+}
+
+#message{
+    margin-top:30px;
+    color:#fff;
+    font-size:30px;
+    font-weight:700;
+}
+
+/* Финальный экран */
+
+.love-screen{
+    width:100%;
+    height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+
+    font-size:70px;
+    color:white;
+
+    background:
+    radial-gradient(circle,#ff1493,#7b0a5f);
+
+    animation:lovePulse 2s infinite;
+}
+
+@keyframes lovePulse{
+    50%{
+        transform:scale(1.03);
+    }
+}
